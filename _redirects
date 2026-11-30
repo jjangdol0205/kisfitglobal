@@ -1,4 +1,8 @@
 https://www.kisfitglobal.com/* https://kisfitglobal.com/:splat 301
+/vault / 301
+/2p /assets/downloads/kfg_sample_2p.pdf 301
+/guides /cdc-height-chart/ 301
+/guides/* /cdc-height-chart/ 301
 /qna/kfg-s2-proof-2026-11-23 /qna/kfg-s2-proof-2026-11-26 301
 /qna/kfg-s2-proof-2026-11-25 /qna/kfg-s2-proof-2026-11-26 301
 /api/health /api/health.json 200
