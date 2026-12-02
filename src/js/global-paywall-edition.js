@@ -4411,9 +4411,11 @@ ${isMasked ? `
   };
 
   global.shareKidsFitGlobalReport = function (channel) {
-    const shareUrl = 'https://kisfitglobal.com/?utm_source=parent_share&utm_medium=' + encodeURIComponent(channel || 'native');
-    const shareTitle = 'KISFIT Bio Labs — 60-Sec US CDC Child Height Predictor & Executive Focus Index Scan';
-    const shareText = 'Check out this reference 60-second US CDC 2000 Child Height Predictor & Executive Focus & Study Habit Score scan (backed by 3,722+ peer-reviewed studies):';
+    const shareUrl = (typeof window !== 'undefined' && typeof window.__dcBuildCleanShareUrl === 'function')
+      ? window.__dcBuildCleanShareUrl('https://kisfitglobal.com/')
+      : 'https://kisfitglobal.com/';
+    const shareTitle = "KISFIT — Check Your Child's Growth Curve in 1 Minute";
+    const shareText = "Just checked our child's height curve on this free 1-minute US CDC chart — thought we could look at it together.";
     try {
       if (!isStaticGitHubPagesHost() && typeof window !== 'undefined' && typeof window.fetch === 'function') {
         window.fetch('/api/visit', {
