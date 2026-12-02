@@ -28,7 +28,7 @@ body.kfg-atelier-body {
   flex-direction: column;
   background-color: #FAF7F2;
   color: #231F1D;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   font-size: 17.5px;
   line-height: 1.8;
   font-variant-numeric: tabular-nums;
@@ -702,7 +702,7 @@ body.kfg-atelier-body {
   font-size: 0.8rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition-property: transform, opacity, background-color, border-color, box-shadow; transition-duration: 180ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kfg-chip-btn:hover {
@@ -1237,9 +1237,147 @@ body.kfg-atelier-body {
 
 /* Mobile 2-line slim masthead */
 @media (max-width: 640px) {
-  .kfg-masthead-bar { padding: 0.45rem 0.75rem !important; }
-  .kfg-atelier-masthead { flex-direction: row !important; flex-wrap: wrap !important; gap: 0.35rem !important; align-items: center !important; justify-content: space-between !important; padding: 0.2rem 0 !important; }
+  .kfg-masthead-bar { padding: 0.5rem 0.85rem !important; }
+  .kfg-atelier-masthead { flex-direction: row !important; flex-wrap: wrap !important; gap: 0.45rem !important; align-items: center !important; justify-content: space-between !important; padding: 0.25rem 0 !important; }
   .kfg-masthead-sub { display: none !important; }
-  .kfg-masthead-controls { gap: 0.35rem !important; flex-wrap: nowrap !important; }
-  .kfg-masthead-link { font-size: 0.76rem !important; white-space: nowrap !important; }
+  .kfg-masthead-controls { gap: 0.45rem !important; flex-wrap: wrap !important; }
+  .kfg-masthead-link { font-size: 0.875rem !important; min-height: 44px !important; white-space: nowrap !important; }
 }
+
+/* ==========================================================================
+   2026-12-02 KFG BOUTIQUE PEDIATRIC ATELIER LUXURY CRAFT LAYER
+   - 2-font system: Newsreader (Editorial Serif) + Plus Jakarta Sans (Body/UI)
+   - Zero <14px labels, 44px+ tactile controls, warm paper depth, zero transition-property: transform, opacity, background-color, border-color, box-shadow; transition-duration: 180ms; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --fs-h2: clamp(1.5rem, 2.9vw, 1.9rem);
+  --fs-body: 1.0625rem;
+  --fs-meta: 0.875rem;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.kfg-atelier-body,
+button, input, textarea, select {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.kfg-masthead-wordmark,
+.kfg-masthead-sub,
+.kfg-serif-title,
+.kfg-serif-subtitle,
+.kfg-serif-h2,
+.kfg-note-tag,
+.kfg-art-caption,
+.kfg-promise-heading {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.kfg-serif-title,
+.kfg-serif-h2 {
+  text-wrap: balance;
+}
+
+.kfg-serif-title {
+  font-size: clamp(2.05rem, 3.8vw, 2.85rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+}
+
+.kfg-serif-h2 {
+  font-size: var(--fs-h2);
+}
+
+.kfg-letter-prose p,
+.kfg-serif-subtitle {
+  text-wrap: pretty;
+}
+
+.kfg-letter-prose p {
+  max-width: 62ch;
+  font-size: var(--fs-body);
+  line-height: 1.82;
+}
+
+.kfg-masthead-brand,
+.kfg-unit-btn,
+.kfg-masthead-link,
+.kfg-btn-primary,
+.kfg-btn-secondary,
+.kfg-choice-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition-property: transform, opacity, background-color, border-color, box-shadow, color;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kfg-masthead-brand {
+  padding: 4px 0;
+}
+
+.kfg-unit-pill-group {
+  padding: 3px;
+  border-color: rgba(35, 31, 29, 0.14);
+}
+
+.kfg-unit-btn {
+  font-size: var(--fs-meta);
+  padding: 0.45rem 0.9rem;
+}
+
+.kfg-masthead-link {
+  font-size: var(--fs-meta);
+  padding: 0.45rem 1rem;
+  border-color: rgba(35, 31, 29, 0.16);
+}
+
+.kfg-hero-cta-reassurance,
+.kfg-art-quiet-meta,
+.kfg-label,
+.kfg-atelier-footer,
+.kfg-atelier-footer p {
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+}
+
+.kfg-btn-primary {
+  min-height: 52px;
+  border-radius: 10px;
+  font-size: var(--fs-body);
+  box-shadow: 0 1px 2px rgba(35, 31, 29, 0.08), 0 8px 20px -10px rgba(47, 82, 65, 0.30);
+}
+
+.kfg-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.kfg-atelier-card,
+.kfg-promise-sheet {
+  border-radius: 16px;
+  border: 1px solid rgba(35, 31, 29, 0.10);
+  box-shadow: 0 1px 2px rgba(35, 31, 29, 0.04), 0 12px 28px -14px rgba(35, 31, 29, 0.08);
+}
+
+@media (max-width: 680px) {
+  .kfg-atelier-shell {
+    padding: 1.25rem 1.05rem 6.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
