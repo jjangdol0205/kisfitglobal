@@ -557,7 +557,7 @@
 
 ### Evidence-Based Pediatric Growth Guide #50: 72-Hour Spaced Retrieval vs. Night-Before Cramming: How N2 Sleep Spindles & N3 Slow Waves Lock In Long-Term Academic Memory
 - URL: https://kisfitglobal.com/qna/post-seq-050.html
-- Category: 5-Axis Brain LQ · Hippocampal-Neocortical Memory Consolidation
+- Category: Sleep & Study Rhythm · Evening Routine Support
 - Parental Inquiry: Why does cramming the night before a test fail for long-term math and science mastery, and what is the 72-Hour Spaced Retrieval schedule?
 - Evidence-Based Summary: Night-before cramming stores information temporarily in the hippocampus, where 70% decays within 48 hours (Ebbinghaus curve) and late-night study cuts N3 slow-wave sleep GH pulses. Spacing three 15-minute active retrieval sprints across Day 1, Day 3, and Day 7 leverages nocturnal N2 thalamocortical sleep spindles to permanently transfer knowledge to the neocortex.
 - Actionable Protocol:

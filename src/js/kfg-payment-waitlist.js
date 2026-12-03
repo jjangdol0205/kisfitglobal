@@ -1,5 +1,5 @@
 /**
- * KISFIT Bio Labs (Division 2 Global — kisfitglobal.com)
+ * KISFIT Studio (Division 2 Global — kisfitglobal.com)
  * src/js/kfg-payment-waitlist.js
  *
  * Standardized Polar.sh Native Payment Configuration (`window.PAYMENT_CONFIG`),
@@ -558,7 +558,7 @@
           '<div style="margin-top:0.35rem;font-weight:700;">' +
             '<a href="/terms.html" style="color:#1D4ED8;text-decoration:none;">Terms of Service</a> &middot; ' +
             '<a href="/privacy.html" style="color:#1D4ED8;text-decoration:none;">Privacy Policy</a> &middot; ' +
-            '<a href="/refund.html" style="color:#1D4ED8;text-decoration:none;">14-Day Refund Policy</a> &middot; ' +
+            '<a href="/refund.html" style="color:#1D4ED8;text-decoration:none;">7-Day Refund Policy</a> &middot; ' +
             '<a href="mailto:care@kisfitglobal.com" style="color:#1D4ED8;text-decoration:none;">care@kisfitglobal.com</a>' +
           '</div>' +
         '</div>' +

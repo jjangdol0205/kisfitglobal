@@ -1125,7 +1125,7 @@
               🚀 Open Full Sample Report Now (Load Interactive Liam Profile in Dashboard)
             </button>
             <span style="font-size:0.72rem;color:#64748B;">
-              🔒 256-Bit SSL &middot; Polar.sh (Merchant of Record · Global Card / Apple Pay / Google Pay) &middot; 14-Day Refund Policy
+              🔒 256-Bit SSL &middot; Polar.sh (Merchant of Record · Global Card / Apple Pay / Google Pay) &middot; 7-Day Refund Policy
             </span>
           </div>
         </div>
@@ -1595,7 +1595,7 @@
 
     document.documentElement.lang = 'en';
     document.documentElement.setAttribute('data-edition', 'global-paid');
-    document.title = 'KISFIT Bio Labs | KidsFit Studio — US CDC Pediatric Height Percentile & Bone-Age Studio';
+    document.title = 'KISFIT Studio | KidsFit Studio — US CDC Pediatric Height Percentile & Bone-Age Studio';
 
     // Force TallerI18n into English
     if (global.TallerI18n && typeof global.TallerI18n.setLanguage === 'function') {
@@ -1708,7 +1708,7 @@
     const appModalTitle = document.getElementById('app-modal-title');
     if (appModalTitle) appModalTitle.textContent = 'Add KISFIT Web App to Home Screen';
     const appModalNotice = document.getElementById('app-modal-env-notice');
-    if (appModalNotice) appModalNotice.innerHTML = 'Add the <strong>KISFIT Bio Labs</strong> icon to your home screen for instant 1-tap access.';
+    if (appModalNotice) appModalNotice.innerHTML = 'Add the <strong>KISFIT Studio</strong> icon to your home screen for instant 1-tap access.';
     const btnPwaInstall = document.getElementById('btn-modal-pwa-install');
     if (btnPwaInstall) btnPwaInstall.textContent = 'Install Web App to Home Screen';
     const btnOpenChrome = document.getElementById('btn-modal-open-chrome');
@@ -2243,7 +2243,7 @@ ${isMasked ? `
               <span>•</span>
               <span>🖨️ 14-Page Printable PDF Guide</span>
               <span>•</span>
-              <span>🔒 14-Day Refund Policy</span>
+              <span>🔒 7-Day Refund Policy</span>
             </div>
           </div>
         </div>
@@ -4945,7 +4945,7 @@ ${isMasked ? `
         </div>
 
         <div style="border:1px solid #E2E8F0;border-radius:8px;padding:8px 12px;background:#FFFFFF;font-size:7.5pt;color:#64748B;display:flex;justify-content:space-between;">
-          <span>KISFIT Bio Labs · kisfitglobal.com · Chrononutrition Shopping Guide</span>
+          <span>KISFIT Studio · kisfitglobal.com · Chrononutrition Shopping Guide</span>
           <span>Aligned with US NIH ODS &amp; Van Cauter Sleep Endocrine Benchmarks</span>
         </div>
       </div>
@@ -5475,7 +5475,7 @@ ${isMasked ? `
           </div>
         </details>
 
-        <!-- Checkout Modal 14-Day Refund Policy & Reference Trust Badges -->
+        <!-- Checkout Modal 7-Day Refund Policy & Reference Trust Badges -->
         <div style="background:#F0FDF4;border:1.5px solid #86EFAC;border-radius:12px;padding:0.75rem 0.85rem;margin-top:0.75rem;font-size:0.76rem;color:#14532D;line-height:1.45;">
           <div style="display:flex;align-items:center;gap:0.4rem;margin-bottom:0.2rem;">
             <span style="font-size:1.1rem;">🛡️</span>
@@ -5490,7 +5490,7 @@ ${isMasked ? `
 
         <div style="margin-top:0.4rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:0.5rem 0.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.35rem;font-size:0.68rem;color:#64748B;">
           <span>🏛️ CDC 2000 · WHO · AAP Panel</span>
-          <span>🔒 14-Day Refund Policy</span>
+          <span>🔒 7-Day Refund Policy</span>
           <span>🛡️ HIPAA / GDPR Compliant</span>
         </div>
       </div>
