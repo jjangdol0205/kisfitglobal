@@ -1025,7 +1025,10 @@
         savedConfirm.innerHTML =
           '<strong>Summary saved for ' + esc(p.parentEmail) + '.</strong> ' +
           'Your child\'s baseline US CDC reading is bookmarked on this browser and monthly growth notes are active. ' +
-          '<button type="button" class="kfg-helper-action" style="margin-left:0.35rem;" data-csp-act="kfg-reopen-email">Update email</button>';
+          '<div style="margin-top:0.65rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;">' +
+            '<a id="btn-kfg-saved-sample-pdf" href="/assets/downloads/kfg_sample_2p.pdf" target="_blank" rel="noopener" class="kfg-btn-outline" style="text-decoration:none;background:#FFFFFF;border-color:#2F5241;color:#2F5241;font-weight:700;padding:0.42rem 0.85rem;min-height:40px;font-size:0.84rem;display:inline-flex;align-items:center;">Open Free 2-Page US CDC Checklist PDF &rarr;</a>' +
+            '<button type="button" class="kfg-helper-action" data-csp-act="kfg-reopen-email">Update email</button>' +
+          '</div>';
       }
     }
 
@@ -1133,14 +1136,14 @@
 
     if (payCfg.STORE_LIVE_READY === false) {
       if (typeof global.openKfgVipWaitlistModal === 'function') {
-        global.openKfgVipWaitlistModal(isPass ? 'sixMonth' : 'single');
+        global.openKfgVipWaitlistModal(normalizedPlan);
       }
       return { ok: true, mode: 'vip_waitlist', plan: normalizedPlan };
     }
 
     var checkoutUrl = ensurePolarLocaleUrl(rawTargetUrl, atelierState.profile.parentEmail || '');
     if (typeof global.navigateToKfgPolarCheckout === 'function') {
-      global.navigateToKfgPolarCheckout(checkoutUrl, isPass ? 'sixMonth' : 'single');
+      global.navigateToKfgPolarCheckout(checkoutUrl, normalizedPlan);
       return { ok: true, mode: 'polar_sh', checkoutUrl: checkoutUrl, plan: normalizedPlan };
     }
 
@@ -1229,6 +1232,9 @@
         '<div class="kfg-no-print" style="display:flex;gap:0.55rem;flex-wrap:wrap;">' +
           '<button type="button" id="btn-download-kfg-custom-pdf" class="kfg-btn-primary" style="width:auto;padding:0.55rem 1.05rem;min-height:42px;font-size:0.88rem;" data-csp-act="kfg-dl-custom-pdf">Download 4-Page Custom Child Report PDF -&gt;</button>' +
           '<button type="button" id="btn-download-kfg-guide-8p" class="kfg-btn-outline" style="display:inline-flex;align-items:center;padding:0.5rem 0.95rem;min-height:42px;font-size:0.86rem;border-color:#2F5241;color:#2F5241;font-weight:700;" data-csp-act="kfg-dl-guide-pdf">Download 8-Page US CDC Growth Guide PDF &rarr;</button>' +
+          (isPremium
+            ? '<button type="button" id="btn-download-kfg-12m-album" class="kfg-btn-primary" style="width:auto;padding:0.55rem 1.05rem;min-height:42px;font-size:0.86rem;background:#92400E;" data-csp-act="kfg-dl-grad-album" data-csp-arg="' + esc(p.childName || 'Your Child') + '" data-csp-arg2="' + esc(String(aux.heightCm)) + '" data-csp-arg3="' + esc(String(aux.heightCm)) + '">Download 12-Month Family Album PDF ($49) &rarr;</button>'
+            : '') +
           '<button type="button" class="kfg-btn-outline" data-csp-act="window-print">Print View</button>' +
           '<button type="button" class="kfg-btn-outline" data-csp-act="kfg-begin-atelier">Edit Inputs</button>' +
         '</div>' +
@@ -1297,9 +1303,38 @@
     return Promise.resolve({ ok: false });
   }
 
-  function restoreAtelierInlineAccess(inputId, msgId) {
-    var inp = byId(inputId || 'kfg-inline-restore-input');
-    var msg = byId(msgId || 'kfg-inline-restore-msg');
+  function requestKfgModalOtp(emailInputId, msgId) {
+    var emInp = byId(emailInputId || 'kfg-modal-restore-email');
+    var msg = byId(msgId || 'kfg-modal-restore-msg');
+    var em = String((emInp && emInp.value) || (atelierState.profile && atelierState.profile.parentEmail) || '').trim().toLowerCase();
+    var setMsg = function (txt, isErr) {
+      if (!msg) return;
+      msg.style.display = 'block';
+      msg.style.color = isErr ? '#9A3412' : '#2F5241';
+      msg.textContent = txt;
+    };
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+      setMsg('Enter your Polar.sh checkout email address first, then click "Send 6-Digit Code".', true);
+      if (emInp && typeof emInp.focus === 'function') emInp.focus();
+      return Promise.resolve({ ok: false });
+    }
+    if (global.DreamCompanyCRM && typeof global.DreamCompanyCRM.requestAuthOtp === 'function') {
+      setMsg('Sending a 6-digit verification code to ' + em + '...', false);
+      return global.DreamCompanyCRM.requestAuthOtp({ div: 'KFG', email: em }).then(function () {
+        atelierState.profile.parentEmail = em;
+        setMsg('If a verified Polar.sh order matches ' + em + ', a 6-digit code was emailed (valid 10 min). Enter it in the code box above.', false);
+        return { ok: true, mode: 'otp_sent' };
+      });
+    }
+    setMsg('Verification service unavailable right now. Please contact care@kisfitglobal.com.', true);
+    return Promise.resolve({ ok: false });
+  }
+
+  function restoreAtelierInlineAccess(inputId, msgId, emailInputId) {
+    var emInp = byId(emailInputId || 'kfg-modal-restore-email');
+    var inp = byId(inputId || 'kfg-modal-restore-input');
+    var msg = byId(msgId || 'kfg-modal-restore-msg');
+    var rawEmailField = String((emInp && emInp.value) || '').trim().toLowerCase();
     var val = String((inp && inp.value) || '').trim();
     var setMsg = function (txt, isErr) {
       if (!msg) return;
@@ -1307,32 +1342,27 @@
       msg.style.color = isErr ? '#9A3412' : '#2F5241';
       msg.textContent = txt;
     };
-    if (!val) {
-      setMsg('Enter "email code" (e.g. parent@email.com KFG-T1-XXXX) or your checkout email to request a 6-digit verification code.', true);
+    if (!val && !rawEmailField) {
+      setMsg('Enter your checkout email and click "Send 6-Digit Code", or enter your access code above.', true);
       return Promise.resolve({ ok: false });
     }
 
-    // Format 1: "email@domain.com CODE_OR_6DIGIT_OTP"
+    // Support both split inputs (email + code) and legacy single input ("email code")
     var parts = val.split(/[\s,|]+/).filter(Boolean);
-    var emailPart = parts.find(function (p) { return p.indexOf('@') !== -1; }) || '';
-    var credPart = parts.find(function (p) { return p !== emailPart; }) || '';
+    var emailPart = rawEmailField && rawEmailField.indexOf('@') !== -1
+      ? rawEmailField
+      : (parts.find(function (p) { return p.indexOf('@') !== -1; }) || '');
+    var credPart = rawEmailField && rawEmailField.indexOf('@') !== -1
+      ? val
+      : (parts.find(function (p) { return p !== emailPart; }) || '');
     if (!emailPart && atelierState.profile && atelierState.profile.parentEmail) {
       emailPart = String(atelierState.profile.parentEmail).trim().toLowerCase();
-      credPart = val;
+      if (!credPart) credPart = val;
     }
 
     // If only an email was entered, trigger 6-digit OTP email via server (NEVER unlock by email alone!)
     if (emailPart && !credPart) {
-      if (global.DreamCompanyCRM && typeof global.DreamCompanyCRM.requestAuthOtp === 'function') {
-        setMsg('Sending a 6-digit verification code to your checkout email...', false);
-        return global.DreamCompanyCRM.requestAuthOtp({ div: 'KFG', email: emailPart }).then(function () {
-          atelierState.profile.parentEmail = emailPart.toLowerCase();
-          setMsg('If a paid Polar.sh order matches ' + emailPart + ', a 6-digit code was emailed (valid 10 min). Enter that 6-digit code now.', false);
-          return { ok: true, mode: 'otp_sent' };
-        });
-      }
-      setMsg('Please paste your Polar.sh receipt License Key (UUID) or access code from your receipt email.', true);
-      return Promise.resolve({ ok: false });
+      return requestKfgModalOtp(emailInputId || 'kfg-modal-restore-email', msgId || 'kfg-modal-restore-msg');
     }
 
     // Server-side verification with email + (6-digit OTP or Access Code)
@@ -1465,9 +1495,15 @@
     var applyMiniInputsToProfile = function () {
       var sexEl = byId('kfg-mini-sex');
       var ageEl = byId('kfg-mini-age');
+      var bmEl = byId('kfg-mini-birth-month');
       var sexVal = (sexEl && sexEl.value === 'girl') ? 'girl' : 'boy';
       var ageY = clamp(parseInt(ageEl ? ageEl.value : '10', 10) || 10, 2, 18);
+      var bmVal = clamp(parseInt(bmEl ? bmEl.value : '0', 10) || 0, 0, 12);
       var now = new Date();
+      var nowMonth = now.getMonth() + 1;
+      var resolvedMonth = bmVal >= 1 ? bmVal : nowMonth;
+      var extraMonths = bmVal >= 1 ? ((nowMonth - bmVal + 12) % 12) : 0;
+      var birthYear = now.getFullYear() - ageY - (bmVal >= 1 && bmVal > nowMonth ? 1 : 0);
       var hCm = 138.4;
       if (atelierState.unitSystem === 'metric') {
         var cmEl = byId('kfg-mini-cm');
@@ -1478,11 +1514,11 @@
         hCm = clamp(ftInToCm(ftEl ? ftEl.value : '4', inEl ? inEl.value : '6.5'), 75, 205);
       }
       atelierState.profile.gender = sexVal;
-      atelierState.profile.birthYear = now.getFullYear() - ageY;
-      atelierState.profile.birthMonth = now.getMonth() + 1;
+      atelierState.profile.birthYear = birthYear;
+      atelierState.profile.birthMonth = resolvedMonth;
       atelierState.profile.birthDay = Math.min(28, now.getDate());
       atelierState.profile.ageYears = ageY;
-      atelierState.profile.ageMonths = ageY * 12;
+      atelierState.profile.ageMonths = ageY * 12 + extraMonths;
       atelierState.profile.currentHeight = hCm;
       atelierState.profile.currentWeight = clamp(Number((11.5 + ageY * 2.4).toFixed(1)), 12, 68);
       saveProfileToStorage();
@@ -1490,7 +1526,7 @@
       return computeAtelierAuxology(atelierState.profile);
     };
 
-    ['kfg-mini-sex', 'kfg-mini-age', 'kfg-mini-ft', 'kfg-mini-in', 'kfg-mini-cm'].forEach(function (cid) {
+    ['kfg-mini-sex', 'kfg-mini-age', 'kfg-mini-birth-month', 'kfg-mini-ft', 'kfg-mini-in', 'kfg-mini-cm'].forEach(function (cid) {
       var el = byId(cid);
       if (el) {
         el.addEventListener('change', function () {
@@ -1509,7 +1545,7 @@
         var pctEl = byId('kfg-mini-preview-pct');
         var noteEl = byId('kfg-mini-preview-note');
         if (pctEl) {
-          pctEl.textContent = 'US CDC ' + aux.ordinalPercentile + ' Percentile (' + formatHeight(aux.heightCm) + ' at Age ' + Math.round(aux.ageMonths / 12) + ')';
+          pctEl.textContent = 'US CDC ' + aux.ordinalPercentile + ' Percentile (' + formatHeight(aux.heightCm) + ' at ' + aux.ageLabel + ')';
         }
         if (noteEl) {
           noteEl.textContent = aux.gentlePeerObservation + " Continue to Steps 2-5 to factor in both parents' heights, bone-age pace, and your 25% daily habit lane.";
@@ -1526,7 +1562,18 @@
     var contBtn = byId('btn-kfg-mini-continue');
     if (contBtn) {
       contBtn.addEventListener('click', function () {
-        applyMiniInputsToProfile();
+        var aux = applyMiniInputsToProfile();
+        var dobBanner = byId('kfg-step2-dob-banner');
+        var dobTxt = byId('kfg-step2-dob-text');
+        if (dobBanner && dobTxt) {
+          var bmSel = byId('kfg-mini-birth-month');
+          var hasExactMonth = bmSel && Number(bmSel.value) >= 1;
+          dobTxt.textContent =
+            'Using ' + (atelierState.profile.gender === 'girl' ? 'Girl' : 'Boy') + ' · ' + aux.ageLabel +
+            (hasExactMonth ? ' (birth month included)' : ' (approximate month — tap right to set exact birthday)') +
+            ' · ' + formatHeight(aux.heightCm);
+          dobBanner.style.display = 'flex';
+        }
         showScreen(1);
         goToAtelierStep(2);
       });
@@ -1658,7 +1705,7 @@
         paidPlan = global.localStorage.getItem(PAID_PLAN_KEY) || global.localStorage.getItem('kfg_pending_tier_v1') || 'single';
       }
     } catch (_) {}
-    var isPass = paidPlan === 'pass' || paidPlan === 'sixMonth';
+    var isPass = paidPlan === 'pass' || paidPlan === 'sixMonth' || paidPlan === 'premium' || paidPlan === 'tier2' || paidPlan === 'tier3';
     if (global.KfgPersonalizedPdf && typeof global.KfgPersonalizedPdf.downloadPersonalizedAtelierPdf === 'function') {
       return global.KfgPersonalizedPdf.downloadPersonalizedAtelierPdf(aux, p, isPass);
     }
@@ -1687,6 +1734,7 @@
     startAtelierPolarCheckout: startAtelierPolarCheckout,
     activatePaidUnlock: activatePaidUnlock,
     restoreAtelierInlineAccess: restoreAtelierInlineAccess,
+    requestKfgModalOtp: requestKfgModalOtp,
     openKfgMemberModal: openKfgMemberModal,
     closeKfgMemberModal: closeKfgMemberModal,
     isPaidUnlocked: isPaidUnlocked,
@@ -1710,6 +1758,7 @@
   global.buildD30GoogleCalendarUrl = buildD30GoogleCalendarUrl;
   global.startAtelierPolarCheckout = startAtelierPolarCheckout;
   global.restoreAtelierInlineAccess = restoreAtelierInlineAccess;
+  global.requestKfgModalOtp = requestKfgModalOtp;
   global.openKfgMemberModal = openKfgMemberModal;
   global.closeKfgMemberModal = closeKfgMemberModal;
   global.persistKfgSurveyProfileForCheckout = collectFormIntoProfile;

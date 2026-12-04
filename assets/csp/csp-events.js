@@ -365,6 +365,15 @@ return window.__kfgSubmitParentSignup(event, this, 'Age 11 Girl');
     "kfg-open-member-modal": function (el) {
       if (window.openKfgMemberModal) window.openKfgMemberModal(el.getAttribute("data-csp-arg") || "checkin");
     },
+    "kfg-go-step": function (el) {
+      if (window.goToAtelierStep) window.goToAtelierStep(Number(el.getAttribute("data-csp-arg") || 1));
+    },
+    "kfg-send-otp": function () {
+      if (window.requestKfgModalOtp) window.requestKfgModalOtp("kfg-modal-restore-email", "kfg-modal-restore-msg");
+    },
+    "kfg-verify-restore": function () {
+      if (window.restoreAtelierInlineAccess) window.restoreAtelierInlineAccess("kfg-modal-restore-input", "kfg-modal-restore-msg", "kfg-modal-restore-email");
+    },
     "kfg-start-polar": function (el, ev) {
       if (ev) ev.preventDefault();
       if (window.startAtelierPolarCheckout) window.startAtelierPolarCheckout(el.getAttribute("data-csp-arg") || "pass");

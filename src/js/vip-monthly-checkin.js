@@ -440,67 +440,87 @@
 
   function isVipCheckinPaidVerified() {
     try {
-      var params = new URLSearchParams((global.location && global.location.search) || '');
-      var vipToken = String(params.get('vip_token') || (global.localStorage && global.localStorage.getItem('kfg_vip_token')) || '').trim();
-      var orderRef = String((global.localStorage && global.localStorage.getItem('kidsfit_global_order_id_v1')) || '').trim();
+      var paidPlan = String((global.localStorage && (global.localStorage.getItem('kfg_paid_plan_v1') || '')) || '').toLowerCase();
+      var hasVelocityTier = paidPlan === 'pass' || paidPlan === 'sixmonth' || paidPlan === 'tier2' || paidPlan === 'premium' || paidPlan === 'tier3';
+      var vaultRec = (global.DreamCompanyCRM && typeof global.DreamCompanyCRM.getPaidVault === 'function')
+        ? global.DreamCompanyCRM.getPaidVault('KFG')
+        : null;
+      var vaultTier = String((vaultRec && vaultRec.tier) || '').toLowerCase();
+      var hasServerVaultVelocity = Boolean(
+        vaultRec &&
+        (vaultTier === 'tier2' || vaultTier === 'tier3' || vaultTier === 'pass' || vaultTier === 'sixmonth' || vaultTier === 'premium')
+      );
       var unlocked = Boolean(
         global.localStorage &&
         (global.localStorage.getItem('kidsfit_global_report_unlocked_v1') === 'true' ||
           global.localStorage.getItem('kfg_paid_unlocked_v1') === 'true')
       );
-      var paidVipObj = Boolean(global.localStorage && global.localStorage.getItem('dc_kfg_paid_vip'));
-      return Boolean(unlocked || paidVipObj || (vipToken && vipToken.length >= 6) || (orderRef && orderRef.length >= 4));
+      return Boolean(hasServerVaultVelocity || (unlocked && hasVelocityTier));
     } catch (_) {
       return false;
     }
   }
 
-  function hashVipAccessCode(str) {
-    var h = 0x811c9dc5;
-    for (var i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 0x01000193);
-    }
-    return (h >>> 0).toString(16).padStart(8, '0');
-  }
-
-  var VIP_CODE_HASHES = ['326d5752', 'c61a52f4', '437e3ac3', '3f2e65ee'];
-
   function unlockVipCheckinWithCode() {
     if (typeof document === 'undefined') return;
+    var emailInp = document.getElementById('kfg-vip-inline-license-email') || document.getElementById('kfg-vip-email');
     var inp = document.getElementById('kfg-vip-inline-license-code');
     var errEl = document.getElementById('kfg-vip-inline-license-msg');
+    var email = String((emailInp && emailInp.value) || (global.localStorage && global.localStorage.getItem('kfg_parent_member_email')) || '').trim().toLowerCase();
     var code = inp ? String(inp.value || '').trim() : '';
-    if (!code) {
-      if (errEl) {
-        errEl.style.display = 'block';
-        errEl.textContent = 'Please enter your VIP License Key or Founding Access Code.';
-      }
+    var showMsg = function (txt, isErr) {
+      if (!errEl) return;
+      errEl.style.display = 'block';
+      errEl.style.color = isErr ? '#DC2626' : '#059669';
+      errEl.textContent = txt;
+    };
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showMsg('Please enter the email address used at Polar.sh checkout first.', true);
+      if (emailInp && typeof emailInp.focus === 'function') emailInp.focus();
       return;
     }
-    var upper = code.toUpperCase();
-    var isHashMatch = VIP_CODE_HASHES.indexOf(hashVipAccessCode(upper)) !== -1;
-    var isUuidKey = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(code);
-
-    if (isHashMatch || isUuidKey) {
+    if (!code || code.length < 6) {
+      showMsg('Please enter your 6-digit email verification code or Polar.sh receipt access code.', true);
+      return;
+    }
+    if (!global.DreamCompanyCRM || typeof global.DreamCompanyCRM.verifyEntitlement !== 'function') {
+      showMsg('Server verification unavailable right now. Please reopen from the Verified Member modal above.', true);
+      return;
+    }
+    var isOtp = /^\d{6}$/.test(code);
+    var reqPayload = isOtp
+      ? { div: 'KFG', email: email, otp: code }
+      : { div: 'KFG', email: email, access_code: code };
+    showMsg('Verifying your $19.99 / $49 Polar.sh Pass with server...', false);
+    global.DreamCompanyCRM.verifyEntitlement(reqPayload).then(function (vres) {
+      if (!vres || !vres.authorized) {
+        showMsg('No verified Polar.sh pass matched this email and code. Request a 6-digit code in the Restore box above.', true);
+        return;
+      }
+      var tierNorm = String(vres.tier || '').toLowerCase();
+      var isVelocityPass = tierNorm === 'tier2' || tierNorm === 'tier3' || tierNorm === 'pass' || tierNorm === 'premium';
+      if (!isVelocityPass) {
+        showMsg('Your $8.99 Single Report is verified, while monthly velocity tracking requires the $19.99 6-Month Pass or $49 12-Month Suite.', true);
+        return;
+      }
+      var resolvedPlan = (tierNorm === 'tier3' || tierNorm === 'premium') ? 'premium' : 'pass';
       try {
         localStorage.setItem('kfg_paid_unlocked_v1', 'true');
         localStorage.setItem('kidsfit_global_report_unlocked_v1', 'true');
-        localStorage.setItem('kidsfit_global_order_id_v1', code);
+        localStorage.setItem('kfg_paid_plan_v1', resolvedPlan);
+        localStorage.setItem('kidsfit_global_order_id_v1', isOtp ? 'OTP-VERIFIED' : code);
       } catch (_) {}
       var badgeEl = document.getElementById('kfg-vip-status-pill');
       if (badgeEl) {
-        badgeEl.textContent = 'VERIFIED VIP PASS ACTIVE - INSTANT VELOCITY COMMENTARY UNLOCKED';
+        badgeEl.textContent = 'VERIFIED $19.99 / $49 PASS ACTIVE - INSTANT VELOCITY COMMENTARY UNLOCKED';
         badgeEl.style.background = '#059669';
         badgeEl.style.color = '#FFFFFF';
       }
+      showMsg('Pass verified! Unlocking your 4-pillar velocity commentary...', false);
       submitKfgVipMonthlyCheckinForm(null);
-      return;
-    }
-    if (errEl) {
-      errEl.style.display = 'block';
-      errEl.textContent = 'Unrecognized code. Reserve your VIP Pass or check your receipt License Key.';
-    }
+    }).catch(function () {
+      showMsg('Unable to reach verification server right now. Please try again shortly.', true);
+    });
   }
 
   function renderLockedVelocityTeaserCard(result, payload) {
@@ -519,14 +539,14 @@
       '<div class="kfg-vip-report-card kfg-vip-teaser-locked" style="border:2px solid #3B82F6;background:#FFFFFF;color:#0F172A;border-radius:16px;padding:1.2rem;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">' +
           '<span style="background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD;font-size:0.74rem;font-weight:900;padding:0.2rem 0.65rem;border-radius:9999px;">FREE NUMERIC VELOCITY SNAPSHOT</span>' +
-          '<span style="font-size:0.75rem;font-weight:800;color:#B45309;background:#FEF3C7;padding:0.18rem 0.6rem;border-radius:9999px;">4-Pillar Automated Habit Tracker (VIP Software Pass)</span>' +
+          '<span style="font-size:0.75rem;font-weight:800;color:#B45309;background:#FEF3C7;padding:0.18rem 0.6rem;border-radius:9999px;">4-Pillar Automated Habit Tracker ($19.99 / $49 Pass)</span>' +
         '</div>' +
         '<h3 style="margin:0 0 0.5rem;font-size:1.06rem;font-weight:900;color:#0F172A;">' +
           'Annualized Height Velocity for ' + childLabel + ': ' +
           '<span style="color:#1D4ED8;">' + annIn.toFixed(1) + ' in/yr &middot; ' + annCm.toFixed(1) + ' cm/yr vs. US CDC median (' + targetIn.toFixed(1) + ' in/yr &middot; ' + targetCm.toFixed(1) + ' cm/yr)</span>' +
         '</h3>' +
         '<p style="margin:0 0 0.85rem;font-size:0.84rem;color:#475569;line-height:1.5;">' +
-          'Age ' + ageStr + ' US CDC 50th-percentile reference pace calculated from your 30-day height inputs. Detailed 4-pillar habit bottleneck analysis (Pre-10 PM Sleep GH, Ca/D3/Zinc Mineralization, Vertical Jump Loading &amp; Spinal Posture) is reserved for verified <strong>$8.99 Single Report / $19.99 6-Month Growth Pass</strong> holders.' +
+          'Age ' + ageStr + ' US CDC 50th-percentile reference pace calculated from your 30-day height inputs. Detailed 4-pillar habit bottleneck analysis (Pre-10 PM Sleep GH, Ca/D3/Zinc Mineralization, Vertical Jump Loading &amp; Spinal Posture) is reserved for verified <strong>$19.99 6-Month Pass / $49 12-Month Suite</strong> holders.' +
         '</p>' +
 
         '<div style="position:relative;border:1.5px dashed #93C5FD;border-radius:14px;padding:1rem;background:linear-gradient(180deg,#F8FAFC 0%,#EFF6FF 100%);margin-bottom:0.85rem;">' +
@@ -537,14 +557,15 @@
           '</div>' +
           '<div style="margin-top:0.65rem;text-align:center;">' +
             '<button type="button" id="btn-unlock-vip-velocity-commentary" data-kfg-paid-plan="sixMonth" data-csp-act="kfg-velocity-checkout-pass" style="width:100%;min-height:52px;padding:0.8rem 1.1rem;border-radius:12px;border:none;background:linear-gradient(90deg,#1D4ED8 0%,#059669 100%);color:#FFFFFF;font-size:0.95rem;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(29,78,216,0.24);">' +
-              'Unlock Full Pediatric Velocity &amp; Habit Commentary ($8.99 / $19.99) &rarr;' +
+              'Unlock Full Pediatric Velocity &amp; Habit Commentary ($19.99 / $49) &rarr;' +
             '</button>' +
           '</div>' +
         '</div>' +
 
         '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;font-size:0.76rem;color:#475569;">' +
-          '<span style="font-weight:800;color:#1E3A8A;">Already a VIP Pass / License Holder?</span>' +
-          '<input type="text" id="kfg-vip-inline-license-code" placeholder="Enter License Key or VIP Code" style="flex:1 1 170px;min-height:38px;padding:0.35rem 0.65rem;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;color:#0F172A;">' +
+          '<span style="font-weight:800;color:#1E3A8A;">Already a $19.99 / $49 Pass Holder?</span>' +
+          '<input type="email" id="kfg-vip-inline-license-email" placeholder="Checkout email" value="' + escHtml(payload.email || '') + '" style="flex:1 1 150px;min-height:38px;padding:0.35rem 0.65rem;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;color:#0F172A;">' +
+          '<input type="text" id="kfg-vip-inline-license-code" placeholder="6-digit OTP or Access Code" style="flex:1 1 150px;min-height:38px;padding:0.35rem 0.65rem;border:1px solid #CBD5E1;border-radius:8px;font-size:14px;color:#0F172A;">' +
           '<button type="button" data-csp-act="kfg-unlock-checkin-code" style="min-height:38px;padding:0.35rem 0.8rem;border-radius:8px;border:1.5px solid #1D4ED8;background:#EFF6FF;color:#1D4ED8;font-weight:800;cursor:pointer;">Verify &amp; Unlock</button>' +
         '</div>' +
         '<div id="kfg-vip-inline-license-msg" style="display:none;margin-top:0.35rem;font-size:0.75rem;font-weight:700;color:#DC2626;"></div>' +
