@@ -33,9 +33,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/css/kfg-boutique-atelier.css?v=20261128sw_mx916wf4">
-  <script src="/assets/csp/inline_6a450b6c6a3e.js?v=20261128sw_mx916wf4"></script>
-  <script src="/assets/csp/csp-events.js?v=20261128sw_mx916wf4"></script>
+  <link rel="stylesheet" href="/src/css/kfg-boutique-atelier.css?v=20261128sw_mx9me36o">
+  <script src="/assets/csp/inline_6a450b6c6a3e.js?v=20261128sw_mx9me36o"></script>
+  <script src="/assets/csp/csp-events.js?v=20261128sw_mx9me36o"></script>
   <style>
     /* OPTION_A_KFG_COMPACT_SCREEN3 */
     @media (max-width: 640px) {
@@ -56,14 +56,22 @@
     .kfg-details-accordion { margin-top: 12px; border: 1px solid rgba(35,31,29,0.12); border-radius: 12px; background: #FAF7F2; padding: 10px 14px; }
     .kfg-details-accordion > summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; color: #2F5241; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
     .kfg-details-accordion > summary::-webkit-details-marker { display: none; }
-    .kfg-mini-card { margin: 16px 0 0; padding: 18px 18px; background: #FFFEFC; border: 1px solid rgba(47,82,65,0.22); border-radius: 16px; box-shadow: 0 1px 2px rgba(35,31,29,0.04), 0 10px 26px -12px rgba(47,82,65,0.12); }
+    .kfg-mini-card { margin: 12px 0 0; padding: 16px 16px; background: #FFFEFC; border: 1px solid rgba(47,82,65,0.22); border-radius: 16px; box-shadow: 0 1px 2px rgba(35,31,29,0.04), 0 10px 26px -12px rgba(47,82,65,0.12); }
     .kfg-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
     .kfg-mini-field label { display: block; font-size: 0.875rem; font-weight: 600; color: #3A3430; margin-bottom: 6px; letter-spacing: 0.01em; }
     .kfg-mini-field select, .kfg-mini-field input { width: 100%; min-height: 46px; padding: 9px 10px; border: 1px solid #C8BFAF; border-radius: 10px; font-family: inherit; font-size: max(16px, 1rem); font-weight: 600; color: #231F1D; background: #FAF7F2; box-sizing: border-box; }
     .kfg-mini-imp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .kfg-mini-preview { display: none; margin-top: 14px; padding: 16px; border-radius: 12px; background: #EEF3F0; border: 1px solid rgba(47,82,65,0.35); }
     .kfg-mini-preview-pct { font-size: 1.3rem; font-weight: 800; color: #2F5241; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
-    @media (max-width: 520px) { .kfg-mini-grid { grid-template-columns: 1fr 1fr; } .kfg-mini-field-h { grid-column: 1 / -1; } }
+    @media (max-width: 520px) {
+      .kfg-note-tag { margin-bottom: 0.45rem !important; font-size: 0.9rem !important; }
+      .kfg-serif-title { font-size: 1.55rem !important; line-height: 1.2 !important; margin-bottom: 0.5rem !important; }
+      .kfg-mini-card { margin: 8px 0 0 !important; padding: 12px 14px !important; }
+      .kfg-mini-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+      .kfg-mini-field label { margin-bottom: 3px; }
+      .kfg-mini-field select, .kfg-mini-field input { min-height: 44px; padding: 6px 8px; }
+      .kfg-mini-field-h { grid-column: 1 / -1; }
+    }
     body[data-cro-density="cro-pad-compact"] .kfg-atelier-shell { padding-top: 14px; }
     body[data-cro-density="cro-pad-compact"] .kfg-editorial-spread { gap: 16px; }
     body[data-cro-density="cro-pad-airy"] .kfg-atelier-shell { padding-top: 30px; }
@@ -100,10 +108,7 @@
         <article class="kfg-editorial-spread">
           <div class="kfg-editorial-intro">
             <span class="kfg-note-tag">US CDC Growth Reference &middot; Zero Supplement Ads</span>
-            <h1 id="kfg-founding-letter-heading" class="kfg-serif-title">Don&rsquo;t Just Average Parents&rsquo; Height &mdash; Check Your Child&rsquo;s US CDC Growth Lane</h1>
-            <p class="kfg-serif-subtitle">
-              Parents&rsquo; height sets a starting range (&plusmn;3.5 in), not a fixed ceiling. Enter quick details below for an instant US CDC percentile preview &mdash; weight optional.
-            </p>
+            <h1 id="kfg-founding-letter-heading" class="kfg-serif-title">Before a $300 Bone-Age X-Ray: Check Your Child&rsquo;s US CDC Height Lane in 30s</h1>
             <div id="kfg-inline-mini-step1" class="kfg-mini-card" aria-label="30-Second Inline US CDC Mini Step 1">
               <div class="kfg-mini-grid">
                 <div class="kfg-mini-field">
@@ -145,7 +150,7 @@
                 </div>
               </div>
               <button type="button" id="btn-kfg-begin-atelier-top" class="kfg-btn-primary" data-kfg-mini-start="1" style="width:100%;">
-                See Instant US CDC Percentile Preview (Free &middot; 30s) &rarr;
+                Get Instant US CDC Percentile Now (Free &middot; 30s) &rarr;
               </button>
               <p class="kfg-hero-cta-reassurance" style="margin:8px 0 0;">
                 Only 3 quick fields (weight optional) &middot; Instant US CDC preview &middot; No email required
@@ -167,7 +172,7 @@
 
           <aside class="kfg-editorial-art" aria-label="Parent measuring a child's standing height against a sunlit hallway ruler">
             <figure class="kfg-art-figure">
-              <img src="/samples/kfg-warm-story.jpg?v=20261128sw_mx916wf4" width="920" height="920" alt="Sunlit watercolor illustration of a mother gently marking her son's height with a pencil along a wooden hallway ruler">
+              <img src="/samples/kfg-warm-story.jpg?v=20261128sw_mx9me36o" width="920" height="920" alt="Sunlit watercolor illustration of a mother gently marking her son's height with a pencil along a wooden hallway ruler">
               <figcaption class="kfg-art-caption">
                 Measuring quiet inches on a Sunday morning.
               </figcaption>
@@ -218,7 +223,7 @@
             </div>
 
             <button type="button" id="btn-kfg-begin-atelier" class="kfg-btn-terracotta" data-csp-click="h_e13737f0873a">
-              Start 1-Minute Free US CDC Growth Check &rarr;
+              Get Full 5-Step US CDC &amp; Habit Report (Free) &rarr;
             </button>
           </div>
         </article>
@@ -713,21 +718,6 @@
         <!-- 3) 2-Tier Paid Polar.sh Passes (#kfg-proactive-growth-edge) -->
         <div id="kfg-proactive-growth-edge">
 
-
-                    <!-- Real PyMuPDF-Rendered Blurred Page-1 PDF Thumbnail Card -->
-          <div id="kfg-blurred-pdf-preview" aria-label="Blurred Page 1 Thumbnail of Your 4-Page US CDC Custom PDF Report" style="position:relative;margin:0 0 0.65rem;background:#FFFFFF;border:1.5px solid #D6CEC3;border-radius:10px;padding:10px;box-shadow:0 8px 20px rgba(44,39,36,0.08);overflow:hidden;">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
-              <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.05em;color:#2F5241;text-transform:uppercase;">PAGE 1 OF 4 &middot; REAL CUSTOM PDF REPORT PREVIEW</span>
-              <span style="font-size:0.7rem;font-weight:700;padding:2px 8px;border-radius:999px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;">Blurred Preview</span>
-            </div>
-            <div style="position:relative;border-radius:6px;overflow:hidden;border:1px solid #DFD7CC;">
-              <img src="/assets/kfg_pdf_p1_blur.png?v=20261128sw_mx916wf4" alt="Blurred Page 1 preview of personalized US CDC 4-page child growth and bone-age PDF report" width="780" height="520" loading="lazy" style="display:block;width:100%;max-height:175px;object-fit:cover;object-position:top center;">
-              <div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:10px;background:linear-gradient(180deg, rgba(250,247,242,0.05) 0%, rgba(250,247,242,0.82) 100%);">
-                <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#1B4332;color:#FFFFFF;font-size:0.76rem;font-weight:800;box-shadow:0 4px 10px rgba(27,67,50,0.28);">Locked Adult Forecast &amp; 30-Day Habit Plan &mdash; Unlock Below</span>
-              </div>
-            </div>
-          </div>
-
           <!-- 2-Page Free Sample PDF Bar Placed Directly Above Paid Checkout CTA -->
           <div id="kfg-sample-above-cta" style="margin:0 0 0.75rem;padding:0.65rem 0.85rem;background:#FAF7F2;border:1.5px solid #2F5241;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
             <span style="font-size:0.82rem;color:#2C2724;line-height:1.5;"><strong>Before a $250&ndash;$450 bone-age X-ray consult:</strong> Check your child&rsquo;s CDC trajectory &amp; printable pediatrician questions with our free 2-page sample PDF first.</span>
@@ -753,7 +743,7 @@
                 </ul>
               </div>
               <a href="https://buy.polar.sh/polar_cl_v2pLSQbvj13RJxb57w8fqVjZ4h2C7YopmPUDr3vxfG6?locale=en" id="btn-one-tap-single-report" data-kfg-paid-plan="single" class="kfg-btn-terracotta polar-checkout-button" data-csp-act="kfg-start-polar" data-csp-arg="single">
-                Open Single Report ($8.99) &rarr;
+                Get 4p CDC + Adult Height Forecast PDF ($8.99) &rarr;
               </a>
             </div>
 
@@ -777,7 +767,7 @@
                 </ul>
               </div>
               <a href="https://buy.polar.sh/polar_cl_p8DAvlbz7wPj6SOPKhHjT5aaNyA2F3I528A3c15nBND?locale=en" id="btn-one-tap-six-month-pass" data-kfg-paid-plan="pass" class="kfg-btn-primary polar-checkout-button" data-csp-act="kfg-start-polar" data-csp-arg="pass">
-                Open 6-Month Velocity Pass ($19.99) &rarr;
+                Get 6-Month Velocity Tracker + 4p PDF ($19.99) &rarr;
               </a>
             </div>
 
@@ -798,7 +788,7 @@
                 </ul>
               </div>
               <a href="https://buy.polar.sh/polar_cl_iCvFT7ApBXaG7fRlOqjqbrRwXx0caCgnuITrW3TKk0e?locale=en" id="btn-one-tap-premium-suite" data-kfg-paid-plan="premium" class="kfg-btn-primary polar-checkout-button" style="background:#92400E;" data-csp-act="kfg-start-polar" data-csp-arg="premium">
-                Unlock 12-Month Suite ($49) &rarr;
+                Get 12-Month Family Dossier + 4-Sibling Pass ($49) &rarr;
               </a>
             </div>
           </div>
@@ -1012,16 +1002,16 @@
     </div>
   </div>
 
-  <script src="/src/js/growth-engine.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/hq_member_crm_client.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/kfg-payment-waitlist.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/bone-age-interpreter.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/vip-monthly-checkin.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/global-paywall-edition.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/kfg-personalized-pdf.js?v=20261128sw_mx916wf4"></script>
-  <script src="/src/js/kfg-boutique-atelier.js?v=20261128sw_mx916wf4"></script>
-  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_mx916wf4"></script>
-  <script defer src="/src/js/dc-share-card.js?v=20261128sw_mx916wf4"></script>
-  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_mx916wf4"></script>
+  <script src="/src/js/growth-engine.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/hq_member_crm_client.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/kfg-payment-waitlist.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/bone-age-interpreter.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/vip-monthly-checkin.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/global-paywall-edition.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/kfg-personalized-pdf.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/kfg-boutique-atelier.js?v=20261128sw_mx9me36o"></script>
+  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_mx9me36o"></script>
+  <script defer src="/src/js/dc-share-card.js?v=20261128sw_mx9me36o"></script>
+  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_mx9me36o"></script>
 </body>
 </html>
