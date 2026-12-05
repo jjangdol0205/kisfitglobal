@@ -33,9 +33,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/css/kfg-boutique-atelier.css?v=20261128sw_mx9me36o">
-  <script src="/assets/csp/inline_6a450b6c6a3e.js?v=20261128sw_mx9me36o"></script>
-  <script src="/assets/csp/csp-events.js?v=20261128sw_mx9me36o"></script>
+  <link rel="stylesheet" href="/src/css/kfg-boutique-atelier.css?v=20261128sw_mx9olg3y">
+  <script src="/assets/csp/inline_6a450b6c6a3e.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/assets/csp/csp-events.js?v=20261128sw_mx9olg3y"></script>
   <style>
     /* OPTION_A_KFG_COMPACT_SCREEN3 */
     @media (max-width: 640px) {
@@ -57,10 +57,14 @@
     .kfg-details-accordion > summary { cursor: pointer; font-weight: 600; font-size: 0.94rem; color: #2F5241; list-style: none; display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
     .kfg-details-accordion > summary::-webkit-details-marker { display: none; }
     .kfg-mini-card { margin: 12px 0 0; padding: 16px 16px; background: #FFFEFC; border: 1px solid rgba(47,82,65,0.22); border-radius: 16px; box-shadow: 0 1px 2px rgba(35,31,29,0.04), 0 10px 26px -12px rgba(47,82,65,0.12); }
-    .kfg-mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kfg-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .kfg-mini-field-h { grid-column: 1 / -1; }
     .kfg-mini-field label { display: block; font-size: 0.875rem; font-weight: 600; color: #3A3430; margin-bottom: 6px; letter-spacing: 0.01em; }
     .kfg-mini-field select, .kfg-mini-field input { width: 100%; min-height: 46px; padding: 9px 10px; border: 1px solid #C8BFAF; border-radius: 10px; font-family: inherit; font-size: max(16px, 1rem); font-weight: 600; color: #231F1D; background: #FAF7F2; box-sizing: border-box; }
-    .kfg-mini-imp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .kfg-mini-field .kfg-unit-suffix-wrap input { padding-right: 2.35rem; }
+    .kfg-mini-field .kfg-unit-tag { right: 0.65rem; font-size: 0.82rem; font-weight: 700; pointer-events: none; }
+    .kfg-unit-btn { white-space: nowrap; }
+    .kfg-mini-imp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .kfg-mini-preview { display: none; margin-top: 14px; padding: 16px; border-radius: 12px; background: #EEF3F0; border: 1px solid rgba(47,82,65,0.35); }
     .kfg-mini-preview-pct { font-size: 1.3rem; font-weight: 800; color: #2F5241; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
     @media (max-width: 520px) {
@@ -70,7 +74,7 @@
       .kfg-mini-grid { grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
       .kfg-mini-field label { margin-bottom: 3px; }
       .kfg-mini-field select, .kfg-mini-field input { min-height: 44px; padding: 6px 8px; }
-      .kfg-mini-field-h { grid-column: 1 / -1; }
+      .kfg-mini-field .kfg-unit-suffix-wrap input { padding-right: 2.2rem; }
     }
     body[data-cro-density="cro-pad-compact"] .kfg-atelier-shell { padding-top: 14px; }
     body[data-cro-density="cro-pad-compact"] .kfg-editorial-spread { gap: 16px; }
@@ -91,8 +95,8 @@
       </a>
       <div class="kfg-masthead-controls">
         <div class="kfg-unit-pill-group" role="group" aria-label="Measurement Unit System">
-          <button type="button" id="btn-kfg-unit-imp" class="kfg-unit-btn is-active" data-csp-click="h_6433cad47c98">ft/in &middot; lbs</button>
-          <button type="button" id="btn-kfg-unit-met" class="kfg-unit-btn" data-csp-click="h_ac26f8174657">cm &middot; kg</button>
+          <button type="button" id="btn-kfg-unit-imp" class="kfg-unit-btn is-active" data-csp-click="h_6433cad47c98">ft / in</button>
+          <button type="button" id="btn-kfg-unit-met" class="kfg-unit-btn" data-csp-click="h_ac26f8174657">cm</button>
         </div>
         <button type="button" class="kfg-masthead-link" data-csp-click="h_8f7d3b0892c4">Saved Report &middot; Monthly Check-In</button>
       </div>
@@ -108,7 +112,7 @@
         <article class="kfg-editorial-spread">
           <div class="kfg-editorial-intro">
             <span class="kfg-note-tag">US CDC Growth Reference &middot; Zero Supplement Ads</span>
-            <h1 id="kfg-founding-letter-heading" class="kfg-serif-title">Before a $300 Bone-Age X-Ray: Check Your Child&rsquo;s US CDC Height Lane in 30s</h1>
+            <h1 id="kfg-founding-letter-heading" class="kfg-serif-title" data-kaizen-lock="1">Before a $300 Bone-Age X-Ray: Check Your Child&rsquo;s US CDC Height Percentile in 30s</h1>
             <div id="kfg-inline-mini-step1" class="kfg-mini-card" aria-label="30-Second Inline US CDC Mini Step 1">
               <div class="kfg-mini-grid">
                 <div class="kfg-mini-field">
@@ -128,32 +132,31 @@
                     <option value="15">15 yrs</option><option value="16">16 yrs</option><option value="17">17 yrs</option>
                   </select>
                 </div>
-                <div class="kfg-mini-field">
-                  <label for="kfg-mini-birth-month">Birth Month</label>
-                  <select id="kfg-mini-birth-month" aria-label="Child Birth Month">
-                    <option value="0" selected>Approx.</option>
-                    <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
-                    <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
-                    <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
-                    <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
-                  </select>
-                </div>
                 <div class="kfg-mini-field kfg-mini-field-h">
                   <label for="kfg-mini-ft">Current Height</label>
                   <div class="kfg-mini-imp-pair kfg-imp-only">
-                    <input type="number" id="kfg-mini-ft" min="2" max="6" step="1" value="4" aria-label="Height Feet" placeholder="ft">
-                    <input type="number" id="kfg-mini-in" min="0" max="11.9" step="0.5" value="6.5" aria-label="Height Inches" placeholder="in">
+                    <div class="kfg-unit-suffix-wrap">
+                      <input type="number" id="kfg-mini-ft" min="2" max="6" step="1" value="4" aria-label="Height Feet" placeholder="ft">
+                      <span class="kfg-unit-tag" aria-hidden="true">ft</span>
+                    </div>
+                    <div class="kfg-unit-suffix-wrap">
+                      <input type="number" id="kfg-mini-in" min="0" max="11.9" step="0.5" value="6.5" aria-label="Height Inches" placeholder="in">
+                      <span class="kfg-unit-tag" aria-hidden="true">in</span>
+                    </div>
                   </div>
                   <div class="kfg-met-only" style="display:none;">
-                    <input type="number" id="kfg-mini-cm" min="75" max="205" step="0.5" value="138.4" aria-label="Height Centimeters" placeholder="cm">
+                    <div class="kfg-unit-suffix-wrap">
+                      <input type="number" id="kfg-mini-cm" min="75" max="205" step="0.5" value="138.4" aria-label="Height Centimeters" placeholder="cm">
+                      <span class="kfg-unit-tag" aria-hidden="true">cm</span>
+                    </div>
                   </div>
                 </div>
               </div>
-              <button type="button" id="btn-kfg-begin-atelier-top" class="kfg-btn-primary" data-kfg-mini-start="1" style="width:100%;">
-                Get Instant US CDC Percentile Now (Free &middot; 30s) &rarr;
+              <button type="button" id="btn-kfg-begin-atelier-top" class="kfg-btn-primary" data-kfg-mini-start="1" data-kaizen-lock="1" style="width:100%;">
+                Show My Child&rsquo;s US CDC Percentile (Free &middot; 30s) &rarr;
               </button>
               <p class="kfg-hero-cta-reassurance" style="margin:8px 0 0;">
-                Only 3 quick fields (weight optional) &middot; Instant US CDC preview &middot; No email required
+                3 fields only (Sex, Age, Height) &middot; Instant US CDC 2000 percentile &middot; No email required
               </p>
 
               <div id="kfg-mini-preview-box" class="kfg-mini-preview" role="region" aria-live="polite">
@@ -172,7 +175,7 @@
 
           <aside class="kfg-editorial-art" aria-label="Parent measuring a child's standing height against a sunlit hallway ruler">
             <figure class="kfg-art-figure">
-              <img src="/samples/kfg-warm-story.jpg?v=20261128sw_mx9me36o" width="920" height="920" alt="Sunlit watercolor illustration of a mother gently marking her son's height with a pencil along a wooden hallway ruler">
+              <img src="/samples/kfg-warm-story.jpg?v=20261128sw_mx9olg3y" width="920" height="920" alt="Sunlit watercolor illustration of a mother gently marking her son's height with a pencil along a wooden hallway ruler">
               <figcaption class="kfg-art-caption">
                 Measuring quiet inches on a Sunday morning.
               </figcaption>
@@ -1002,16 +1005,16 @@
     </div>
   </div>
 
-  <script src="/src/js/growth-engine.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/hq_member_crm_client.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/kfg-payment-waitlist.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/bone-age-interpreter.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/vip-monthly-checkin.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/global-paywall-edition.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/kfg-personalized-pdf.js?v=20261128sw_mx9me36o"></script>
-  <script src="/src/js/kfg-boutique-atelier.js?v=20261128sw_mx9me36o"></script>
-  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_mx9me36o"></script>
-  <script defer src="/src/js/dc-share-card.js?v=20261128sw_mx9me36o"></script>
-  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_mx9me36o"></script>
+  <script src="/src/js/growth-engine.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/hq_member_crm_client.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/kfg-payment-waitlist.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/bone-age-interpreter.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/vip-monthly-checkin.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/global-paywall-edition.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/kfg-personalized-pdf.js?v=20261128sw_mx9olg3y"></script>
+  <script src="/src/js/kfg-boutique-atelier.js?v=20261128sw_mx9olg3y"></script>
+  <script defer src="/src/js/dc-ux-addons.js?v=20261128sw_mx9olg3y"></script>
+  <script defer src="/src/js/dc-share-card.js?v=20261128sw_mx9olg3y"></script>
+  <script defer src="src/js/dc-vault-ui-wrapper.js?v=20261128sw_mx9olg3y"></script>
 </body>
 </html>
